@@ -1,0 +1,87 @@
+#include <iostream>
+#include <iomanip>
+
+class BankAccount {
+private:
+    double balance;
+
+public:
+    // Constructor
+    BankAccount() {
+        balance = 0.0;
+    }
+
+    // Function to show balance
+    void showBalance() const {
+        std::cout << "Your balance is: $"
+                  << std::fixed << std::setprecision(2)
+                  << balance << "\n";
+    }
+
+    // Function to deposit money
+    void deposit() {
+        double amount;
+        std::cout << "Enter the amount to deposit: ";
+        std::cin >> amount;
+
+        if (amount > 0) {
+            balance += amount;
+            std::cout << "Deposited $" << amount << " successfully.\n";
+        } else {
+            std::cout << "Invalid amount! Deposit failed.\n";
+        }
+    }
+
+    // Function to withdraw money
+    void withdraw() {
+        double amount;
+        std::cout << "Enter the amount to withdraw: ";
+        std::cin >> amount;
+
+        if (amount > balance) {
+            std::cout << "Insufficient funds! Withdrawal failed.\n";
+        } else if (amount < 0) {
+            std::cout << "Invalid amount! Withdrawal failed.\n";
+        } else {
+            balance -= amount;
+            std::cout << "Withdrawn $" << amount << " successfully.\n";
+        }
+    }
+};
+
+int main() {
+    BankAccount account;
+    int choice;
+
+    do {
+        std::cout << "\n*********** ATM MENU ***********\n";
+        std::cout << "1. Show Balance\n";
+        std::cout << "2. Deposit Money\n";
+        std::cout << "3. Withdraw Money\n";
+        std::cout << "4. Exit\n";
+        std::cout << "Enter your choice: ";
+        std::cin >> choice;
+
+        switch (choice) {
+            case 1:
+                account.showBalance();
+                break;
+            case 2:
+                account.deposit();
+                account.showBalance();
+                break;
+            case 3:
+                account.withdraw();
+                account.showBalance();
+                break;
+            case 4:
+                std::cout << "Thank you for using our ATM!\n";
+                break;
+            default:
+                std::cout << "Invalid choice. Please try again.\n";
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
